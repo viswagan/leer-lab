@@ -119,8 +119,29 @@
         <div id="keuzes-topografie"></div>
         <p class="feedback" id="feedback-topografie"></p>
     </section>
+    <!-- ===== SPELLING (Dag 14) ===== -->
+    <section id="scherm-spelling" class="scherm verborgen">
+        <button class="terug" onclick="toonScherm('home')">⬅️ Terug</button>
+        <h2>✏️ Spelling</h2>
+        <select id="soort-spelling" onchange="nieuwSpellingWoord()">
+            <option value="eiij">ei of ij?</option>
+            <option value="auou">au of ou?</option>
+            <option value="werkwoorden">Werkwoorden: d, t of dt?</option>
+            <option value="dictee">Dictee: luister en typ</option>
+            <option value="mix">Alles door elkaar</option>
+        </select>
+        <p class="vraag" id="vraag-spelling"></p>
+        <button class="luister verborgen" id="luister-knop" onclick="nogEenKeerHoren()">🔊 Nog een keer horen</button>
+        <form onsubmit="controleerSpelling(); return false;">
+            <input id="antwoord-spelling" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="submit">Check!</button>
+        </form>
+        <p class="feedback" id="feedback-spelling"></p>
+    </section>
 </main>
 
+<!-- Dag 14 -->
+<button class="kaart oranje breed" onclick="toonScherm('spelling')">✏️<br>Spelling</button>
 
 <script src="app.js"></script>
 <script src="rekenen.js"></script>
@@ -131,6 +152,8 @@
 <script src="uitdaging.js"></script>
 <script src="data-topografie.js"></script>
 <script src="topografie.js"></script>
+<script src="data-spelling.js"></script>
+<script src="spelling.js"></script>
 </body>
 </html>
 

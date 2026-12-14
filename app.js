@@ -21,7 +21,10 @@ function toonScherm(naam) {
         startGeschiedenis();
     }
 
-
+// Dag 14: begint meteen met spellingwooord
+    if (naam === "spelling") {
+        nieuwSpellingWoord();
+    }
     // Dag 13: start de topografiequiz
     if (naam === "topografie") {
         startTopografie()
@@ -30,6 +33,7 @@ function toonScherm(naam) {
     if (naam === "home") {
         toonVoortgang();
     }
+
 
 }
 
