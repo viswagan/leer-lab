@@ -12,13 +12,35 @@ function maakGat(woord, stukje) {
     return woord.replace(stukje, "__");
 }
 
+// Laat de browser alvast alle stemmen ophalen
+speechSynthesis.getVoices();
+
+// Zoek een Nederlandse stem die op deze computer zelf staat
+function nederlandseStem() {
+    const stemmen = speechSynthesis.getVoices().filter(function (s) {
+        return s.lang.replace("_", "-") === "nl-NL" && s.localService;
+    });
+    const mooi = stemmen.find(function (s) {
+        return s.name.includes("Premium") || s.name.includes("Enhanced");
+    });
+    return mooi || stemmen[0] || null;
+}
+
 // De computer zegt iets hardop
 function zeg(tekst) {
-    const stem = new SpeechSynthesisUtterance(tekst);
-    stem.lang = "nl-NL";
-    stem.rate = 0.8;
+    const stem = nederlandseStem();
+    if (stem === null) {
+        document.getElementById("feedback-spelling").textContent =
+            "🔇 Geen Nederlandse stem op deze computer. Kies een andere oefening, of vraag je ouder om een Nederlandse stem te installeren.";
+        return;
+    }
+    const kaartje = new SpeechSynthesisUtterance(tekst);
+    kaartje.voice = stem;
+    kaartje.lang = stem.lang;
+    kaartje.rate = 0.8;
     speechSynthesis.cancel();
-    speechSynthesis.speak(stem);
+    speechSynthesis.speak(kaartje);
+
 }
 
 // ---------- De vragenmakers ----------
@@ -76,10 +98,10 @@ function maakSpellingVraag() {
 
 // ---------- Een nieuwe vraag op het scherm zetten ----------
 function nieuwSpellingWoord() {
+    document.getElementById("feedback-spelling").textContent = "";
     spellingVraag = maakSpellingVraag();
     spellingVraag.foutGehad = false;
     document.getElementById("vraag-spelling").textContent = spellingVraag.tekst;
-    document.getElementById("feedback-spelling").textContent = "";
 
     const knop = document.getElementById("luister-knop");
     if (spellingVraag.dictee) {
